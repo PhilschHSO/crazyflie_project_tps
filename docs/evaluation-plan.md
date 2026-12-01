@@ -51,12 +51,26 @@ channel. USB is measured once for M1 as a comparison.
 | **M7** | **Trajectory tracking** | Fly a 1 m square at 0.5 m height. Report RMS error between setpoint and estimated position. | drone | B, D, E, F |
 | **M8** | **Onboard loop timing** | In the app, measure loop period and jitter with the microsecond timer and log them. | drone | F |
 | **M9** | **Practical aspects** | Installation steps, lines of code for the reference task (section 5), feature checklist (logging, params, high-level commander, trajectories, arming), documentation quality. | – | A–F |
+| **M10** | **Static position noise** | Drone lies still (no flight) at several positions in the flight volume: close to a base station, center, edge. Log `stateEstimate.x/y/z` for 30 s at 100 Hz per position. Report std per axis and number of base stations received. | drone | – (Lighthouse system) |
+
+### Radio distance variant (M1 + M4)
+
+Repeat M1 (with M4 recorded in parallel) at several distances between the
+Crazyradio and the drone, e.g. **0.5 m, 2 m, 5 m, 10 m**. The drone lies on
+the floor without propellers, with a clear line of sight. This shows how link
+latency and retries depend on distance. Only done with cflib (B), because the
+radio link is the same for all PC interfaces.
+
+The distance to the **Lighthouse base stations** does not affect latency:
+they only send optical sweeps to the deck, there is no data link to the PC.
+Their influence on positioning is covered by M10.
 
 ### Statistics
 
 - Timing metrics (M1–M3, M8): at least **1000 samples** per configuration.
   Report median, mean, std, p95, p99 and max.
 - Flight metrics (M6, M7): **5 runs** per interface. Report mean ± std across runs.
+- M10: 30 s (≈ 3000 samples) per position, at least 5 positions.
 
 ### Known limitations
 
@@ -76,7 +90,7 @@ Record for every run (in `meta.yaml`, see section 7):
 - PC hardware, OS, other load on the PC
 - Battery voltage at the start (only start above a fixed threshold, e.g. 3.9 V *(to define)*)
 - Distance drone ↔ radio
-- Lighthouse geometry file used
+- Lighthouse geometry file used, and the drone position relative to the base stations (for M10)
 
 Keep the room, radio channel and drone position the same for all timing tests.
 
@@ -95,12 +109,17 @@ The same small program is written once for each interface:
 
 | Phase | Content | Result |
 |-------|---------|--------|
-| 0 | Setup: firmware, Lighthouse geometry, toolchains | Working setup, documented |
-| 1 | **cflib (B):** M1–M7, M9 | Reference values and reusable benchmark scripts |
-| 2 | **cfzmq (C)** and **cfclient (A)** | Comparison to B |
-| 3 | **ROS 2 / Crazyswarm2 (D, E)** | Comparison to B |
-| 4 | **Onboard app (F):** M6–M9 | Comparison without the radio link |
-| 5 | Analysis and write-up | Comparison table, plots, recommendation |
+| 0 | Setup: firmware, toolchains | Working setup, documented |
+| 1 | **cflib (B), no flight:** M1–M5, M9, radio distance variant | Reference values and reusable benchmark scripts |
+| 2 | **Lighthouse:** geometry setup, M10 | Positioning quality across the flight volume |
+| 3 | **cflib (B), flight:** M6, M7 | Reference flight values |
+| 4 | **cfzmq (C)** and **cfclient (A)** | Comparison to B |
+| 5 | **ROS 2 / Crazyswarm2 (D, E)** | Comparison to B |
+| 6 | **Onboard app (F):** M6–M9 | Comparison without the radio link |
+| 7 | Analysis and write-up | Comparison table, plots, recommendation |
+
+Lighthouse is only needed from phase 2 on. Phase 1 runs with the drone lying
+on the table.
 
 ## 7. Repository layout (proposal)
 

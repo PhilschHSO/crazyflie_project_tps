@@ -1,0 +1,22 @@
+date: 2026-12-01
+test: setup check (tools/check_setup.py), after firmware update
+interface: cflib
+uri: radio://0/80/2M/E7E7E7E7E7
+link: Crazyradio 2.0, channel 80, 2 Mbit/s
+drone:
+  model: Crazyflie 2.1 Brushless
+  firmware_revision: 54f31e243a0b
+  firmware_release: "2026.08 (latest release at test time)"
+  firmware_modified: false
+  protocol_version: 12
+  decks: [bcLighthouse4]
+  battery_voltage_v: 3.90
+software:
+  os: Ubuntu 24.04.5 LTS
+  python: 3.12.3
+  cflib: 0.1.34
+  cfclient: 2026.8.1
+previous_run: ../2026-12-01_cflib_setup-check (firmware 2024.10.2)
+notes:
+  - Firmware updated via cfclient bootloader, 2024.10.2 -> 2026.08.
+  - Still no Lighthouse base station received (not needed until phase 2).

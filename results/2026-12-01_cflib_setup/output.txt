@@ -1,0 +1,18 @@
+Connecting to radio://0/80/2M/E7E7E7E7E7 ...
+Connected.
+
+Firmware
+  revision   : 54f31e243a0b
+  modified   : False
+  protocol   : 12
+
+Decks detected
+  bcLighthouse4
+
+Battery
+  voltage    : 3.90 V
+
+Lighthouse
+  receiving  : base stations []
+  active     : base stations []
+  (active = received AND geometry/calibration known)
