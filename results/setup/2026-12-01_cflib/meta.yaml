@@ -16,7 +16,5 @@ software:
   python: 3.12.3
   cflib: 0.1.34
   cfclient: 2026.8.1
-previous_run: ../2026-12-01_cflib_setup-check (firmware 2024.10.2)
 notes:
   - Firmware updated via cfclient bootloader, 2024.10.2 -> 2026.08.
-  - Still no Lighthouse base station received (not needed until phase 2).

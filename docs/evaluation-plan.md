@@ -127,15 +127,18 @@ on the table.
 docs/                   documentation, this plan, results write-up
 benchmarks/
   common/               shared helpers (timing, stats, CSV output)
-  cflib/                tests for B
+  via_cflib/            tests for B (not named "cflib", that would shadow the package)
   cfzmq/                tests for C
   ros2/                 tests for D, E
 firmware_apps/          onboard apps for F
 config/                 Lighthouse geometry, trajectories, test parameters
 results/
-  <date>_<interface>_<test>/
-    data.csv            raw data
-    meta.yaml           versions and conditions (see section 4)
+  setup/                setup checks (tools/check_setup.py)
+  m1-ping/              one folder per metric (m1-ping, m2-param, m3-log, ...)
+    <date>_<interface>[_<tag>]/   one run, e.g. 2026-12-01_cflib_radio-2m
+      *.csv             raw data
+      summary.yaml      statistics
+      meta.yaml         versions and conditions (see section 4)
 analysis/               scripts for plots and statistics
 ```
 

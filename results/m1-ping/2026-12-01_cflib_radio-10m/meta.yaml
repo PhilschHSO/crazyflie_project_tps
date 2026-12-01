@@ -1,0 +1,30 @@
+date: '2026-12-01'
+started: '2026-12-01T16:34:11'
+test: M1 link round-trip time (CRTP echo ping)
+interface: cflib
+uri: radio://0/80/2M/E7E7E7E7E7
+parameters:
+  samples: 1000
+  warmup_pings: 20
+  interval_ms: 10.0
+  timeout_ms: 500.0
+  mode: sequential (one ping in flight at a time)
+distance_drone_radio_m: 10.0
+drone:
+  model: Crazyflie 2.1 Brushless
+  firmware_revision: 54f31e243a0b
+  firmware_modified: false
+  protocol_version: 12
+  decks:
+  - bcLighthouse4
+  battery_voltage_start_v: 3.843
+  battery_voltage_end_v: 3.843
+software:
+  os: Ubuntu 24.04.5 LTS
+  python: 3.12.3
+  cflib: 0.1.34
+  cfclient: 2026.8.1
+  host: IUAS-Ground
+notes:
+- Drone placed 10 m from the Crazyradio (distance as set up by the user), lying still,
+  no propellers spinning.

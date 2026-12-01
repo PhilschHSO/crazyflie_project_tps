@@ -1,0 +1,59 @@
+rtt_ms:
+  n: 1000
+  min: 2.467
+  median: 3.6255
+  mean: 3.6226
+  std: 0.4984
+  p95: 4.5042
+  p99: 4.861
+  max: 5.243
+sent: 1000
+lost: 0
+loss_percent: 0.0
+duration_s: 13.92
+link_stats:
+  link_quality:
+    n: 14569
+    min: 99.7
+    median: 100.0
+    mean: 99.9797
+    std: 0.0497
+    p95: 100.0
+    p99: 100.0
+    max: 100.0
+  uplink_rate:
+    n: 139
+    min: 906.8744
+    median: 1018.2554
+    mean: 1038.5208
+    std: 79.2679
+    p95: 1198.1294
+    p99: 1237.8114
+    max: 1242.2974
+  downlink_rate:
+    n: 139
+    min: 906.8593
+    median: 1018.2409
+    mean: 1038.5052
+    std: 79.2679
+    p95: 1198.1172
+    p99: 1237.7957
+    max: 1242.2856
+  uplink_congestion:
+    n: 139
+    min: 0.056
+    median: 0.07
+    mean: 0.0694
+    std: 0.0051
+    p95: 0.077
+    p99: 0.081
+    max: 0.0833
+  downlink_congestion:
+    n: 139
+    min: 0.056
+    median: 0.07
+    mean: 0.0695
+    std: 0.005
+    p95: 0.077
+    p99: 0.0797
+    max: 0.0825
